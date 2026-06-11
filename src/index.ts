@@ -7,16 +7,12 @@ export function render(text: string, data: Record<string, string | number>) {
 		throw new ValidationError("Expected an object for 'data'");
 
 	let textResults = text;
-	let metadata = walkString(textResults);
+	const metadata = walkString(textResults);
 
-	while (metadata) {
-		textResults = writeInPlace(
-			textResults,
-			metadata.indices,
-			data[metadata.key],
-		);
-		metadata = walkString(textResults);
+	for (const meta of metadata.reverse()) {
+		textResults = writeInPlace(textResults, meta.indices, data[meta.key]);
 	}
+	console.log({ textResults });
 	return textResults;
 }
 

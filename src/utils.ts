@@ -7,7 +7,7 @@ const isMatchEnd = (text: string) => text === "}";
 export function walkString(word: string) {
 	if (typeof word !== "string") throw new ValidationError();
 
-	let matchedMeta: MatchedMeta | null = null;
+	const matchedMeta: MatchedMeta[] = [];
 	let matchedKey: string | null = null;
 
 	let startIndex: number | null = null;
@@ -33,8 +33,6 @@ export function walkString(word: string) {
 	};
 
 	for (let currentIndex = 0; currentIndex < word.length; currentIndex++) {
-		if (matchedMeta) break;
-
 		const currentLetter = word[currentIndex];
 		const nextLetter = word[currentIndex + 1];
 
@@ -77,10 +75,10 @@ export function walkString(word: string) {
 		}
 
 		if (wasEnding && (startIndex || startIndex === 0) && endIndex) {
-			matchedMeta = {
+			matchedMeta.push({
 				key: matchedKey ?? "",
 				indices: [startIndex, endIndex],
-			};
+			});
 			reset();
 		}
 	}
