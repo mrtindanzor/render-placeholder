@@ -24,7 +24,14 @@ render("price is {{price}} USD", {});
 // => "price is USD"
 
 render("{{missing}} text", {});
-// => "text"
+// => " text"
+```
+
+Nested or malformed braces (`{{{a}}}`), placeholders with spaces inside (`{{invalid placeholders}}`) are ignored:
+
+```ts
+render("{{invalid placeholders}}", { invalid: "should not matter" });
+// => "{{invalid placeholders}}"
 ```
 
 ## API
@@ -43,7 +50,7 @@ Throws `ValidationError` if `text` is not a string or `data` is not an object.
 pnpm build
 ```
 
-Outputs JavaScript to `dist/`.
+Compiles TypeScript from `src/` to ES2021 JavaScript in `dist/`.
 
 ## Development
 
@@ -52,3 +59,9 @@ pnpm dev
 ```
 
 Watches and runs the source with Bun.
+
+```bash
+pnpm start
+```
+
+Runs the compiled output at `dist/index.js`.
